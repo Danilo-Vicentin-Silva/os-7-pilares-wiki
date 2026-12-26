@@ -260,13 +260,33 @@ button {
   gap: 36px;
   overflow: hidden;
   padding: 50px clamp(28px, 6vw, 74px);
-  background:
-    radial-gradient(ellipse at 80% 48%, rgb(224 189 119 / 17%), transparent 37%),
-    var(--paper-deep);
+  background: #18271f;
+}
+
+.hero-map {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0.36;
+  filter: saturate(0.72) brightness(0.84);
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(24 39 31 / 98%) 0%,
+    rgb(24 39 31 / 92%) 47%,
+    rgb(24 39 31 / 48%) 100%
+  );
+  content: "";
 }
 
 .home-hero::after {
   position: absolute;
+  z-index: 3;
   top: 0;
   right: 0;
   width: 8px;
@@ -278,7 +298,7 @@ button {
 .hero-copy,
 .hero-art {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-copy {
@@ -287,7 +307,7 @@ button {
 
 .hero-copy h1 {
   margin: 18px 0 14px;
-  color: var(--forest);
+  color: var(--white);
   font-size: clamp(2.7rem, 5.2vw, 5rem);
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -296,15 +316,19 @@ button {
 
 .hero-copy h1 span {
   display: block;
-  color: #876832;
-  font-size: 0.62em;
+  color: var(--gold-light);
+  font-size: 0.72em;
   letter-spacing: -0.025em;
+}
+
+.hero-copy .eyebrow {
+  color: var(--gold-light);
 }
 
 .hero-copy p {
   max-width: 510px;
   margin: 0;
-  color: var(--ink-soft);
+  color: #e5e0d3;
   font-size: 17px;
 }
 
@@ -315,12 +339,32 @@ button {
   margin-top: 27px;
 }
 
+.hero-actions .button-primary {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+  color: #1d2b22;
+}
+
+.hero-actions .button-primary:hover {
+  background: #efd39b;
+}
+
+.hero-actions .button-secondary {
+  border-color: rgb(255 253 248 / 38%);
+  background: rgb(20 32 25 / 28%);
+  color: var(--white);
+}
+
+.hero-actions .button-secondary:hover {
+  background: rgb(255 253 248 / 12%);
+}
+
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
   margin-top: 27px;
-  color: #625e50;
+  color: #d4d0c2;
   font-size: 13px;
 }
 
@@ -341,7 +385,7 @@ button {
   position: absolute;
   width: min(360px, 78%);
   aspect-ratio: 1;
-  border: 1px solid rgb(128 98 46 / 23%);
+  border: 1px solid rgb(224 189 119 / 40%);
   border-radius: 50%;
   content: "";
 }
@@ -350,7 +394,7 @@ button {
   position: absolute;
   width: min(305px, 66%);
   aspect-ratio: 1;
-  border: 1px solid rgb(128 98 46 / 18%);
+  border: 1px solid rgb(224 189 119 / 28%);
   border-radius: 50%;
   content: "";
 }
@@ -359,14 +403,33 @@ button {
   z-index: 1;
   width: min(240px, 58%);
   height: auto;
-  border: 5px solid rgb(255 253 248 / 84%);
-  box-shadow: 0 28px 55px rgb(32 39 31 / 25%);
+  border: 4px solid rgb(255 253 248 / 88%);
+  box-shadow: 0 28px 60px rgb(0 0 0 / 45%);
   transform: rotate(2deg);
   transition: transform 300ms ease;
 }
 
 .hero-cover:hover {
   transform: rotate(0) translateY(-5px);
+}
+
+.hero-edition {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 30px;
+  display: grid;
+  padding: 10px 14px;
+  border: 1px solid rgb(224 189 119 / 55%);
+  background: rgb(18 30 23 / 88%);
+  color: #d8d1c1;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.hero-edition strong {
+  color: var(--gold-light);
+  font-size: 13px;
 }
 
 .section-block {
@@ -996,15 +1059,26 @@ button {
   .home-hero {
     grid-template-columns: 1fr;
     gap: 8px;
-    padding: 35px 23px 24px;
+    padding: 26px 23px 20px;
+  }
+
+  .home-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgb(24 39 31 / 92%) 0%,
+      rgb(24 39 31 / 86%) 52%,
+      rgb(24 39 31 / 52%) 100%
+    );
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.7rem, 13vw, 4.1rem);
+    margin-top: 12px;
+    font-size: clamp(2.25rem, 10vw, 3rem);
   }
 
   .hero-copy p {
     font-size: 15px;
+    line-height: 1.5;
   }
 
   .hero-actions {
@@ -1026,11 +1100,16 @@ button {
   }
 
   .hero-art {
-    min-height: 260px;
+    min-height: 225px;
   }
 
   .hero-cover {
-    width: min(165px, 48%);
+    width: min(145px, 48%);
+  }
+
+  .hero-edition {
+    right: 4px;
+    bottom: 8px;
   }
 
   .section-block {

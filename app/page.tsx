@@ -1,7 +1,15 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, BookOpen, Compass, Map, ScrollText, Users } from "lucide-react"
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Map,
+  ScrollText,
+  Users,
+} from "lucide-react"
 import books from "./data/books"
+import { mapas } from "./data/mapas"
 
 const featuredBook = books[0]
 
@@ -9,15 +17,25 @@ export default function Home() {
   return (
     <main>
       <section className="home-hero">
+        <Image
+          className="hero-map"
+          src={mapas.genewins.imagem}
+          alt=""
+          fill
+          priority
+          quality={65}
+          sizes="(max-width: 1024px) 100vw, 75vw"
+        />
         <div className="hero-copy">
-          <span className="eyebrow">Fantasia épica brasileira</span>
+          <span className="eyebrow">Os 7 Pilares · Livro 1</span>
           <h1>
-            Os 7 Pilares
-            <span>A Jornada Além da Montanha</span>
+            Uma missão esquecida.
+            <span>Doze reinos em jogo.</span>
           </h1>
           <p>
-            Uma missão esquecida, reinos à beira da guerra e uma força antiga
-            que sustenta o universo. A jornada de Oséias começa aqui.
+            Após a morte do irmão, Oséias assume a missão deixada pelo pai:
+            deter Iseu. Para salvar a Grande Montanha, precisará cruzá-la e
+            conquistar aliados.
           </p>
           <div className="hero-actions">
             <a
@@ -26,22 +44,22 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <BookOpen size={17} aria-hidden="true" />
-              Encontrar o livro
+              <BookOpen size={18} aria-hidden="true" />
+              Quero ler essa história
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             <Link className="button-secondary" href="/pages/books/1">
-              Conheça a história
+              Leia a sinopse
             </Link>
           </div>
           <div className="hero-meta" aria-label="Detalhes do livro">
             <span>
               <ScrollText size={16} aria-hidden="true" />
-              284 páginas
+              Fantasia épica
             </span>
             <span>
               <Compass size={16} aria-hidden="true" />
-              Uma nova fantasia para explorar
+              284 páginas
             </span>
           </div>
         </div>
@@ -56,6 +74,10 @@ export default function Home() {
             priority
             sizes="(max-width: 640px) 165px, (max-width: 900px) 210px, 240px"
           />
+          <div className="hero-edition" aria-hidden="true">
+            <span>Uma jornada de</span>
+            <strong>legado e coragem</strong>
+          </div>
         </div>
       </section>
 
