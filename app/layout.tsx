@@ -1,14 +1,15 @@
-import { Vesper_Libre } from "next/font/google"
 import "./globals.css"
 import Nav from "./components/Nav"
 import Footer from "./components/Footer"
-import { Metadata } from "next"
-
-const vesperLibre = Vesper_Libre({ subsets: ["latin"], weight: ["400", "700"] }) // Defina os pesos necessários
+import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Os 7 Pilares Wiki",
-  description: "Conheça o universo de Os 7 Pilares",
+  title: {
+    default: "Os 7 Pilares | A Jornada Além da Montanha",
+    template: "%s | Os 7 Pilares",
+  },
+  description:
+    "Explore o universo de Os 7 Pilares: uma fantasia épica de reinos, personagens e escolhas que podem mudar o destino da Grande Montanha.",
   icons: {
     icon: [
       { url: "/favicons/favicon-32x32.png", type: "image/png", sizes: "32x32" },
@@ -26,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br">
-      <body className={vesperLibre.className}>
+      <body>
         <Nav />
         {children}
         <Footer />

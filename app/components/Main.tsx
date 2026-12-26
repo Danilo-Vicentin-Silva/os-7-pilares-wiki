@@ -3,13 +3,13 @@ import books from "../data/books"
 
 const Main = () => {
   return (
-    <div className="p-10 min-h-screen pl-40 pr-10 flex flex-col gap-12 max-lg:p-10 max-lg:pt-16">
+    <div className="p-10 min-h-screen pl-40 pr-10 flex flex-col gap-12 max-[1400px]:p-10 max-[1400px]:pt-16">
       {/* Mensagem de Boas-vindas */}
       <div className="mt-10 text-left max-[1750px]:text-center">
-        <h1 className="text-5xl font-semibold max-lg:text-4xl">
+        <h1 className="text-5xl font-semibold max-[1400px]:text-4xl">
           Seja bem-vindo ao
         </h1>
-        <h1 className="text-3xl font-semibold max-lg:text-2xl">
+        <h1 className="text-3xl font-semibold max-[1400px]:text-2xl">
           incrível mundo de Os 7 Pilares
         </h1>
         <p className="text-gray-600 mt-2 max-w-lg max-[1750px]:mx-auto">
@@ -29,7 +29,7 @@ const Main = () => {
       </div>
 
       {/* Toda a Saga */}
-      <div className="mt-36 max-lg:mt-3">
+      <div className="mt-36 max-[1400px]:mt-3">
         <h2 className="text-2xl font-semibold mb-4 text-left max-[1750px]:text-center">
           Toda a Saga
         </h2>

@@ -12,9 +12,6 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
-      screens: {
-        "max-lg": { max: "1400px" }, // Define um novo tamanho para max-lg
-      },
     },
   },
   plugins: [],

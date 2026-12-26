@@ -8,13 +8,17 @@ export default function FavoriteButton() {
 
   return (
     <button
-      onClick={() => setFavorited(!favorited)}
-      className="bg-[#402d09] text-white w-14 h-14 flex items-center justify-center rounded-full shadow-md hover:bg-[#402d0984] transition"
+      type="button"
+      onClick={() => setFavorited((current) => !current)}
+      className="icon-button"
+      aria-label={favorited ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+      aria-pressed={favorited}
+      title={favorited ? "Remover dos favoritos" : "Adicionar aos favoritos"}
     >
       <Heart
-        className={`w-6 h-6 transition ${
-          favorited ? "fill-red-500 text-red-500" : "text-white"
-        }`}
+        size={19}
+        fill={favorited ? "currentColor" : "none"}
+        aria-hidden="true"
       />
     </button>
   )

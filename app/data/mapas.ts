@@ -16,7 +16,7 @@ export const mapas: Record<"genewins" | "polegene", Mapa> = {
       "Hollowx: O Reino dos Humanos",
       "Crysem: O Reino dos Magos",
       "Anow: Reino dos Anões",
-      "Callhalla: O Reino dos Caveleiros Lendários",
+      "Callhalla: O Reino dos Cavaleiros Lendários",
     ],
   },
   polegene: {
@@ -26,7 +26,7 @@ export const mapas: Record<"genewins" | "polegene", Mapa> = {
       "Popularmente chamado de 'A Grande Montanha', Polegene é uma montanha que abriga 12 reinos. Com diversos biomas e culturas, é um local de grande importância para os reinos.",
     reinos: [
       "Magnum: O Reino Supremo de Polegene",
-      "Dinewings: O Reino da Períferia",
+      "Dinewings: O Reino da Periferia",
       "Sarus: O Reino dos Metais",
       "Varahal: O Reino dos Rurais",
       "Hal: O Reino dos Viajantes",
